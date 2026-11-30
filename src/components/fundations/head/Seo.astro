@@ -1,0 +1,22 @@
+---
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const title = "Arafat Rahman Siam — Backend Developer";
+const description =
+  "Portfolio of Arafat Rahman Siam, a backend developer from Dhaka, Bangladesh. Go and Python services, and full-stack products with React, Express, and Node.js.";
+const canonical = site + Astro.url.pathname;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{site && <link rel="canonical" href={canonical} />}
+
+<!-- Open Graph -->
+{site && <meta property="og:url" content={canonical} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:site_name" content="Arafat Rahman Siam" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary" />

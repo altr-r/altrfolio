@@ -1,0 +1,22 @@
+---
+import "@/styles/global.css";
+import BaseHead from "@/components/fundations/head/BaseHead.astro";
+import Footer from "@/components/global/Footer.astro";
+import Navigation from "@/components/global/Navigation.astro";
+import SideNav from "@/components/global/SideNav.astro";
+---
+
+<html lang="en" class="scroll-smooth">
+  <head>
+    <BaseHead />
+  </head>
+  <body class="bg-background text-text min-h-svh">
+    <div id="page-content">
+      <Navigation />
+      <SideNav />
+      <main class="pb-12"><slot /></main>
+      <Footer />
+      <div aria-hidden="true" class="h-[12vh]"></div>
+    </div>
+  </body>
+</html>

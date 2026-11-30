@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* jzitnik.dev tokens, exact from its own CSS */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: Menlo, Consolas, Monaco, Liberation Mono, Lucida Console,
+    monospace;
+  --color-background: #111111;
+  --color-card: #191919;
+  --color-border: #27272a;
+  --color-divider: #313131;
+  --color-text: #ebebeb;
+  --color-subtext: #888888;
+  --color-accent: #31929a;
+}
+
+::selection {
+  color: white;
+  background: #31929a;
+}
+
+html {
+  scroll-padding-top: 20px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #111111;
+  color: #ebebeb;
+  font-size: 125%;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}

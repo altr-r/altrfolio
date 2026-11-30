@@ -1,0 +1,54 @@
+---
+import { sections } from "@/lib/sections";
+---
+
+<nav
+  aria-label="Sections"
+  class="fixed left-0 top-1/2 z-40 -translate-y-1/2"
+>
+  <ul class="flex flex-col gap-6 pl-3">
+    {
+      sections.map((section) => (
+        <li>
+          <a
+            href={`/#${section.id}`}
+            data-section={section.id}
+            aria-label={section.label}
+            class="group flex items-center"
+          >
+            <span class="block h-10 w-[2px] bg-subtext/50 transition-colors group-hover:bg-text group-data-[active=true]:bg-accent" />
+            <span class="pointer-events-none ml-3 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-xs text-text opacity-0 transition-opacity group-hover:opacity-100">
+              {section.label}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll("nav[aria-label='Sections'] a[data-section]")
+  ) as HTMLAnchorElement[];
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.section ?? ""))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const link of links) {
+            link.dataset.active = String(
+              link.dataset.section === entry.target.id
+            );
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    for (const section of sections) observer.observe(section);
+  }
+</script>

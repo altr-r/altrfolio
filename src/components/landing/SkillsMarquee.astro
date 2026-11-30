@@ -1,0 +1,19 @@
+---
+import { skillChips } from "@/data/portfolio";
+import { skillsSection } from "@/lib/sections";
+import MarqueeRow from "./MarqueeRow.astro";
+
+const row1 = skillChips.slice(0, 6);
+const row2 = skillChips.slice(6, 12);
+---
+
+<section id={skillsSection.id} class="mx-auto mt-20 w-full max-w-[1000px] px-4">
+  <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl">
+    What I work with
+  </h1>
+
+  <div class="mt-10 flex flex-col gap-4">
+    <MarqueeRow duration="25s" row={row1} />
+    <MarqueeRow duration="30s" row={row2} />
+  </div>
+</section>

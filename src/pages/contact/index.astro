@@ -1,0 +1,83 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/fundations/containers/Section.astro";
+import SocialLinks, {
+  socialProfiles,
+  type SocialName,
+} from "@/components/fundations/elements/SocialLinks.astro";
+
+const links: {
+  name: string;
+  handle: string;
+  href: string;
+  external: boolean;
+  icon: SocialName;
+}[] = [
+  {
+    name: "Email",
+    handle: "arafatrahman0012@gmail.com",
+    href: socialProfiles.mail.href,
+    external: false,
+    icon: "mail",
+  },
+  {
+    name: "GitHub",
+    handle: "github.com/altr-r",
+    href: socialProfiles.github.href,
+    external: true,
+    icon: "github",
+  },
+  {
+    name: "LinkedIn",
+    handle: "linkedin.com/in/arafatrahmansiam",
+    href: socialProfiles.linkedin.href,
+    external: true,
+    icon: "linkedin",
+  },
+  {
+    name: "YouTube",
+    handle: "@wildpointers",
+    href: socialProfiles.youtube.href,
+    external: true,
+    icon: "youtube",
+  },
+];
+
+// The pinned HTML preserves the whitespace the old four-arm icon dispatch
+// produced: one space per dispatch arm on each side of the icon. These
+// counts reproduce it exactly.
+const iconSpaces: Record<SocialName, { before: number; after: number }> = {
+  mail: { before: 1, after: 4 },
+  github: { before: 2, after: 3 },
+  linkedin: { before: 3, after: 2 },
+  youtube: { before: 4, after: 1 },
+};
+---
+
+<BaseLayout>
+  <Section mt="mt-16"><Fragment slot="heading">
+Contact
+</Fragment>
+    <p class="mt-6 max-w-xl text-text">
+      Want to talk about a project, a job, or Go? The fastest way to reach me
+      is email.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            class="group block rounded-[10px] border border-border bg-card p-5 no-underline transition-colors hover:border-accent"
+          >
+            <div class="flex items-center gap-3 text-text transition-colors group-hover:text-white">{" ".repeat(iconSpaces[link.icon].before)}<SocialLinks name={link.icon} size={20} />{" ".repeat(iconSpaces[link.icon].after)}<span class="text-lg font-bold">{link.name}</span>
+            </div>
+            <p class="mt-2 text-sm text-subtext">{link.handle}</p>
+          </a>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

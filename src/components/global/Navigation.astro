@@ -1,0 +1,56 @@
+---
+const links = [
+  { href: "/#work", text: "My work" },
+  { href: "/#projects", text: "Projects" },
+  { href: "/contact", text: "Contact" },
+];
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/contact" &&
+  (pathname === "/contact" || pathname.startsWith("/contact/"));
+
+const navLink =
+  "block px-4 py-4 text-white no-underline transition-colors hover:font-bold max-[68rem]:px-0 max-[68rem]:py-2";
+const menuClass = "m-0 flex list-none p-0 text-[18px] max-[68rem]:flex-col";
+---
+
+<header class="mb-2.5 mt-2.5">
+  <nav
+    class="mx-auto flex max-w-[80rem] items-center justify-between font-mono max-[68rem]:flex-col max-[68rem]:items-start"
+  >
+    <a href="/" class="block py-4 pl-0 font-bold text-white no-underline">
+      Arafat
+    </a>
+    <ul class={menuClass}>
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+              class:list={[
+                navLink,
+                { "font-bold": isCurrent(link.href) },
+              ]}
+            >
+              {link.text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class={menuClass}>
+      <li>
+        <a
+          href="/resume/arafat-rahman-siam.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[navLink, "pr-0"]}
+        >
+          Resume
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

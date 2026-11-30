@@ -1,0 +1,18 @@
+---
+// The template below must stay on one logical line: the pin is
+// whitespace-sensitive, so no source whitespace may sit between the
+// section tag, the heading branch and the body slot. See REWRITE-LOG
+// Phase 1 and Phase 4 for the measured rule.
+type SectionMargin = "mt-16" | "mt-20";
+
+interface Props {
+  mt: SectionMargin;
+  id?: string;
+}
+
+const { mt, id } = Astro.props;
+---
+
+<section id={id} class={`mx-auto ${mt} w-full max-w-[1000px] px-4`}>{Astro.slots.has("heading") && (
+    <> <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl"><slot name="heading" /></h1></>
+  )}<slot /></section>

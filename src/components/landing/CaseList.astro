@@ -1,0 +1,41 @@
+---
+import Section from "@/components/fundations/containers/Section.astro";
+import CaseCard from "@/components/landing/CaseCard.astro";
+import type { PortfolioCase } from "@/data/portfolio";
+
+interface Props {
+  title: "My work" | "My personal projects";
+  items: PortfolioCase[];
+  hrefPrefix: "/work/" | "/projects/";
+  id?: "work" | "projects";
+  moreHref?: string;
+}
+
+const { title, items, hrefPrefix, id, moreHref } = Astro.props;
+---
+
+<Section mt={moreHref ? "mt-20" : "mt-16"} id={id}><Fragment slot="heading">{title === "My work" ? (
+<>
+My work
+</>
+) : (
+<>
+My personal projects
+</>
+)}</Fragment>
+  <div class="mt-10 flex flex-col gap-5">
+    {
+      items.map((item) => (
+        <CaseCard item={item} href={`${hrefPrefix}${item.slug}`} />
+      ))
+    }
+  </div>
+  {moreHref && (
+    <><a
+      href={moreHref}
+      class="mt-6 inline-block text-accent hover:underline"
+    >
+      More…
+    </a>{" "}</>
+  )}
+</Section>

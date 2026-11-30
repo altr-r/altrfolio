@@ -1,0 +1,37 @@
+---
+import type { TechName } from "@/lib/techLogos";
+import TechChip from "@/components/fundations/elements/TechChip.astro";
+
+interface Props {
+  duration: "25s" | "30s";
+  row: TechName[];
+}
+
+const { duration, row } = Astro.props;
+const copies = [0, 1, 2];
+// Tailwind scans source for class tokens, so the duration classes stay
+// literal here instead of being interpolated into the class string.
+const durationClass = {
+  "25s": "[--duration:25s]",
+  "30s": "[--duration:30s]",
+}[duration];
+---
+
+<div
+  class={`group relative flex flex-row overflow-hidden p-2 ${durationClass} [--gap:1rem] [gap:var(--gap)] [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]`}
+>
+  {
+    copies.map((copy) => (
+      <div
+        aria-hidden={copy > 0}
+        class="flex shrink-0 flex-row justify-around [gap:var(--gap)] animate-marquee group-hover:[animation-play-state:paused]"
+      >
+        <div class="flex gap-4">
+          {row.map((skill) => (
+            <TechChip tech={skill} size="lg" />
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

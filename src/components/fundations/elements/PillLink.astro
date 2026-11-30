@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  variant: "button" | "social";
+}
+
+const { href, variant } = Astro.props;
+
+const classes =
+  variant === "button"
+    ? "rounded-full border border-border px-4 py-1.5 text-sm text-text transition-colors hover:border-accent hover:text-white"
+    : "flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm text-text no-underline transition-colors hover:border-accent hover:text-white";
+---
+
+<a
+  href={href}
+  target={variant === "button" ? "_blank" : undefined}
+  rel={variant === "button" ? "noopener noreferrer" : undefined}
+  class={classes}
+><slot /></a>

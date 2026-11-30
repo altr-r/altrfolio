@@ -1,0 +1,29 @@
+---
+import type { TechName } from "@/lib/techLogos";
+import { techLogoSlug, techLogoInverted } from "@/lib/techLogos";
+
+interface Props {
+  tech: TechName;
+  size?: "sm" | "lg";
+}
+
+const { tech, size = "sm" } = Astro.props;
+const slug = techLogoSlug(tech);
+const chipClass =
+  size === "lg"
+    ? "flex items-center gap-2 whitespace-nowrap rounded-full border border-border px-4 py-2 text-sm text-text transition-colors hover:border-accent hover:text-white"
+    : "flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-3 py-1 text-xs text-text";
+---
+
+<span class={chipClass}>
+  {slug && (
+    <img
+      src={`/logos/${slug}.svg`}
+      width="20"
+      height="20"
+      alt={tech}
+      class:list={["h-5 w-5 shrink-0", { invert: techLogoInverted(tech) }]}
+    />
+  )}
+  {tech}
+</span>

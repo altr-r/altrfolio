@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CaseList from "@/components/landing/CaseList.astro";
+import { projectItems } from "@/data/portfolio";
+---
+
+<BaseLayout>
+  <CaseList
+    title="My personal projects"
+    items={projectItems}
+    hrefPrefix="/projects/"
+  />
+</BaseLayout>

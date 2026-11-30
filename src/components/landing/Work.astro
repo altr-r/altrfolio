@@ -1,0 +1,13 @@
+---
+import CaseList from "@/components/landing/CaseList.astro";
+import { workItems } from "@/data/portfolio";
+import { workSection } from "@/lib/sections";
+---
+
+<CaseList
+  title="My work"
+  items={workItems}
+  hrefPrefix="/work/"
+  id={workSection.id}
+  moreHref="/portfolio/"
+/>

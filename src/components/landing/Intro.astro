@@ -1,0 +1,61 @@
+---
+import Section from "@/components/fundations/containers/Section.astro";
+import PillLink from "@/components/fundations/elements/PillLink.astro";
+import SocialLinks, {
+  socialProfiles,
+} from "@/components/fundations/elements/SocialLinks.astro";
+
+const iconProps = {
+  width: 16,
+  height: 16,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 2,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+} as const;
+---
+
+<Section mt="mt-16">
+  <div class="rounded-[10px] border border-border bg-card p-5 sm:p-8">
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div>
+        <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl">
+          Arafat Rahman Siam
+        </h1>
+        <p class="mt-3 flex items-center gap-2 text-subtext">
+          <svg {...iconProps} aria-hidden="true">
+            <path
+              d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+            ></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Dhaka, Bangladesh
+        </p>
+        <p class="mt-6 max-w-xl text-text">
+          Backend developer, Dhaka. I build Go and Python services, and
+          full-stack products with React, Express, and Node.js.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <PillLink href={socialProfiles.github.href} variant="social">
+          <SocialLinks name="github" size={16} />
+          GitHub
+        </PillLink>
+        <PillLink href={socialProfiles.linkedin.href} variant="social">
+          <SocialLinks name="linkedin" size={16} />
+          LinkedIn
+        </PillLink>
+        <PillLink href={socialProfiles.mail.href} variant="social">
+          <SocialLinks name="mail" size={16} />
+          Email
+        </PillLink>
+        <PillLink href={socialProfiles.youtube.href} variant="social">
+          <SocialLinks name="youtube" size={16} />
+          YouTube
+        </PillLink>
+      </div>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,19 @@
+---
+import CasePage from "@/components/landing/CasePage.astro";
+import { getItem, projectItems } from "@/data/portfolio";
+
+export function getStaticPaths() {
+  return projectItems.map((item) => ({
+    params: { slug: item.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const item = getItem("project", slug!);
+
+if (!item) {
+  return Astro.redirect("/404");
+}
+---
+
+<CasePage item={item} kind="project" />

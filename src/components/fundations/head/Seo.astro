@@ -1,4 +1,9 @@
 ---
+interface Props {
+  noindex?: boolean;
+}
+
+const { noindex = false } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const title = "Arafat Rahman Siam — Backend Developer";
 const description =
@@ -8,10 +13,10 @@ const canonical = site + Astro.url.pathname;
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{site && <link rel="canonical" href={canonical} />}
+{site && !noindex && <link rel="canonical" href={canonical} />}
 
 <!-- Open Graph -->
-{site && <meta property="og:url" content={canonical} />}
+{site && !noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content="Arafat Rahman Siam" />

@@ -2,7 +2,12 @@
 import Seo from "@/components/fundations/head/Seo.astro";
 import Meta from "@/components/fundations/head/Meta.astro";
 
+interface Props {
+  noindex?: boolean;
+}
+
+const { noindex = false } = Astro.props;
 ---
 
-<Seo />
-<Meta />
+<Seo noindex={noindex} />
+<Meta noindex={noindex} />

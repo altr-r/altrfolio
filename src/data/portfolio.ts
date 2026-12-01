@@ -65,7 +65,7 @@ export type EducationItem = {
 };
 
 export const workItems: PortfolioCase[] = [
-{
+  {
     slug: "devshongjog",
     year: "2026",
     title: "DevShongjog",
@@ -320,7 +320,7 @@ export const educationItems: EducationItem[] = [
     category: "Bachelor's degree",
   },
   {
-    period: "2023",
+    period: "2021",
     title: "Higher Secondary Certificate (HSC), Science",
     institution: "Saint Joseph Higher Secondary School",
     place: "",
@@ -328,7 +328,7 @@ export const educationItems: EducationItem[] = [
     category: "Higher secondary",
   },
   {
-    period: "2021",
+    period: "2019",
     title: "Secondary School Certificate (SSC), Science",
     institution: "Bindubasini Govt. Boys' High School",
     place: "",

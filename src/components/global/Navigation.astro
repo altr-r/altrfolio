@@ -15,7 +15,7 @@ const navLink =
 const menuClass = "m-0 flex list-none p-0 text-[18px] max-[68rem]:flex-col";
 ---
 
-<header class="mb-2.5 mt-2.5">
+<header class="mb-2.5 mt-2.5 max-[68rem]:hidden">
   <nav
     class="mx-auto flex max-w-[80rem] items-center justify-between font-mono max-[68rem]:flex-col max-[68rem]:items-start"
   >
@@ -46,7 +46,7 @@ const menuClass = "m-0 flex list-none p-0 text-[18px] max-[68rem]:flex-col";
           href="/resume/arafat-rahman-siam.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class:list={[navLink, "pr-0"]}
+          class="block py-4 pl-0 font-bold text-white no-underline"
         >
           Resume
         </a>
